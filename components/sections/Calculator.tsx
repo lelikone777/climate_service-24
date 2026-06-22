@@ -30,8 +30,13 @@ export function CalculatorSection() {
 
   const handleSend = () => {
     ymGoal("calculator_submit");
-    const detailMsg = `Расчет из калькулятора. Услуга: ${service}, Тип: ${acType}, Площадь: ${area}, Количество: ${count}, Примерная стоимость: ${totalEstimate} руб.`;
-    window.dispatchEvent(new CustomEvent("openLeadModal", { detail: detailMsg }));
+    window.dispatchEvent(new CustomEvent("openLeadModal", {
+      detail: {
+        service: "Расчёт стоимости кондиционера",
+        priceEstimate: totalEstimate,
+        details: { service, acType, area, count },
+      },
+    }));
   };
 
   return (

@@ -1,1 +1,75 @@
 @import "tailwindcss";
+
+@keyframes brand-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.brand-marquee {
+  overflow: hidden;
+  padding: 12px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+}
+
+.brand-rail {
+  display: flex;
+  width: max-content;
+  animation: brand-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.brand-rail-group {
+  display: flex;
+  gap: 16px;
+  padding-right: 16px;
+}
+
+.brand-card {
+  display: flex;
+  min-height: 120px;
+  width: 190px;
+  flex: 0 0 190px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(226 232 240);
+  border-radius: 18px;
+  background: rgb(248 250 252);
+  padding: 18px 16px;
+  box-shadow: 0 8px 28px rgb(15 23 42 / 0.04);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.brand-card:hover,
+.brand-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgb(147 197 253);
+  background: white;
+  box-shadow: 0 18px 40px rgb(37 99 235 / 0.12);
+  outline: none;
+}
+
+.brand-marquee:hover .brand-rail,
+.brand-marquee:focus-within .brand-rail {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .brand-marquee {
+    margin-inline: -16px;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .brand-card {
+    width: 166px;
+    flex-basis: 166px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-rail {
+    animation-play-state: paused;
+  }
+}

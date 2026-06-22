@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 96" role="img" aria-labelledby="title">
+  <title id="title">Royal Clima</title>
+  <path fill="#2366b1" d="M22 60V31l15 12 16-22 16 22 15-12v29H22Zm2 7h58v8H24z"/>
+  <text x="101" y="51" fill="#183d78" font-family="Arial, Helvetica, sans-serif" font-size="34" font-style="italic" font-weight="700">ROYAL</text>
+  <text x="102" y="76" fill="#2792d0" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" letter-spacing="5">CLIMA</text>
+</svg>

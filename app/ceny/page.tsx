@@ -8,6 +8,7 @@ import { FinalCTA } from "@/components/sections/FinalCTA";
 export const metadata: Metadata = {
   title: `Цены на ремонт и установку кондиционеров в ${cityConfig.cityPrepositional}`,
   description: `Актуальные цены на все услуги по климатической технике в ${cityConfig.regionName}. Прозрачный прайс без скрытых платежей.`,
+  alternates: { canonical: "/ceny" },
 };
 
 export default function PricingPage() {

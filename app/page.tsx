@@ -4,13 +4,15 @@ import { CalculatorSection } from "@/components/sections/Calculator";
 import { ParallaxSection } from "@/components/sections/Parallax";
 import { AdvantagesSection } from "@/components/sections/Advantages";
 import { PricingSection } from "@/components/sections/Pricing";
-import { Gallery } from "@/components/sections/Gallery";
 import { Reviews } from "@/components/sections/Reviews";
 import { BrandsSection } from "@/components/sections/Brands";
 import { MapSection } from "@/components/sections/MapSection";
 import { FAQ } from "@/components/sections/FAQ";
 import { FinalCTA } from "@/components/sections/FinalCTA";
 import { cityConfig } from "@/config/cityConfig";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -18,7 +20,6 @@ export default function Home() {
       <Hero 
         h1={`Установка и ремонт кондиционеров в {city} с выездом сегодня`}
         subtitle="Монтаж, чистка, заправка фреоном и срочный ремонт сплит-систем. Гарантия до 12 месяцев. Работаем без выходных."
-        image="https://picsum.photos/seed/heroac/1000/1200"
         serviceContext="Общая заявка с главной"
       />
       <ServicesGrid />
@@ -26,7 +27,6 @@ export default function Home() {
       <ParallaxSection />
       <AdvantagesSection />
       <PricingSection />
-      <Gallery />
       <Reviews />
       <BrandsSection />
       <MapSection />

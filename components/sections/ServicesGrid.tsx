@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { servicesPages } from "@/config/servicesPages";
+import { cityConfig } from "@/config/cityConfig";
 
 // Icon mapping based on service slug
 const getServiceIcon = (slug: string) => {
@@ -28,8 +29,8 @@ export function ServicesGrid() {
             <p className="text-sm text-slate-600 font-medium">Аварийный выезд мастера для диагностики и ремонта любой сложности сегодня.</p>
           </div>
           <div className="flex-shrink-0 w-full md:w-32 h-32 bg-white rounded-3xl p-4 flex flex-col justify-center items-center text-center shadow-inner mt-4 md:mt-0">
-            <div className="text-3xl font-black text-blue-900">0 ₽</div>
-            <div className="text-[10px] font-bold text-slate-400 uppercase leading-none mt-1">Выезд и <br/>диагностика</div>
+            <div className="text-2xl font-black text-blue-900">0 ₽</div>
+            <div className="text-[10px] font-bold text-slate-500 uppercase leading-tight mt-1">диагностика<br/>при ремонте</div>
           </div>
         </div>
 
@@ -55,7 +56,7 @@ export function ServicesGrid() {
                 
                 <h3 className="font-black text-xl text-blue-950 mb-2">{service.h1.split(" в ")[0]}</h3>
                 <p className="text-sm text-slate-500 font-medium mb-6 flex-1">
-                  {service.description.substring(0, 100)}...
+                  {service.description.replace("{city}", cityConfig.cityPrepositional).substring(0, 100)}...
                 </p>
                 
                 <div className="flex items-center justify-between mt-auto">

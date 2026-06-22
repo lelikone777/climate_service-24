@@ -1,7 +1,10 @@
 import { MetadataRoute } from 'next';
+import { siteUrl } from '@/lib/site';
+
+export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.APP_URL || 'https://example.com';
+  const baseUrl = siteUrl;
 
   return {
     rules: {

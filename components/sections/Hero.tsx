@@ -1,19 +1,17 @@
 "use client";
 
 import { motion } from "motion/react";
-import Image from "next/image";
 import { cityConfig } from "@/config/cityConfig";
 import { InlineForm } from "@/components/ui/InlineForm";
 
 interface HeroProps {
   h1: string;
   subtitle: string;
-  image: string;
   serviceContext: string;
   badges?: string[];
 }
 
-export function Hero({ h1, subtitle, image, serviceContext, badges }: HeroProps) {
+export function Hero({ h1, subtitle, serviceContext, badges }: HeroProps) {
   const defaultBadges = [
     "Выезд от 30 минут", 
     "Работаем без выходных", 
@@ -50,10 +48,8 @@ export function Hero({ h1, subtitle, image, serviceContext, badges }: HeroProps)
               <div className="text-white/70 text-xs font-bold uppercase tracking-wide mt-1">Честные цены</div>
             </div>
             <div className="bg-white/10 backdrop-blur border border-white/10 p-4 rounded-2xl min-w-[120px] flex-1">
-              <div className="text-white font-black text-2xl tracking-tight leading-none">
-                <span className="text-cyan-400">64</span> мастера
-              </div>
-              <div className="text-white/70 text-xs font-bold uppercase tracking-wide mt-1">Свободны сейчас</div>
+              <div className="text-white font-black text-xl tracking-tight leading-none">Выездная команда</div>
+              <div className="text-white/70 text-xs font-bold uppercase tracking-wide mt-1">По Москве и области</div>
             </div>
             <div className="bg-white/10 backdrop-blur border border-white/10 p-4 rounded-2xl min-w-[120px] flex-1">
               <div className="text-white font-black text-2xl">12 мес</div>
@@ -77,7 +73,7 @@ export function Hero({ h1, subtitle, image, serviceContext, badges }: HeroProps)
         >
           <div>
             <h2 className="text-2xl font-black text-blue-950 mb-2 leading-none">Рассчитать цену</h2>
-            <p className="text-slate-500 text-sm font-medium mb-6">Перезвоним за 5 минут с точным расчётом</p>
+            <p className="text-slate-500 text-sm font-medium mb-6">Уточним задачу и предложим ближайшее время</p>
             
             <div className="mt-4">
                <InlineForm serviceName={serviceContext} ctaText="Получить расчёт" />

@@ -1,6 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import { cityConfig } from "@/config/cityConfig";
 import { servicesPages } from "@/config/servicesPages";
+import { ymGoal } from "@/components/metrika/YandexMetrika";
 
 export function Footer() {
   return (
@@ -45,17 +48,19 @@ export function Footer() {
           <div>
             <h4 className="text-white font-bold mb-4">Контакты</h4>
             <ul className="space-y-3 text-sm text-slate-400">
+              <li><Link href="/brands" className="hover:text-white transition-colors">Бренды кондиционеров</Link></li>
               <li>
-                <a href={`tel:${cityConfig.phone}`} className="hover:text-white transition-colors block text-lg font-bold text-white mb-1">
+                <a href={cityConfig.phoneHref} onClick={() => ymGoal("phone_click", { placement: "footer" })} className="hover:text-white transition-colors block text-lg font-bold text-white mb-1">
                   {cityConfig.phone}
                 </a>
                 <span className="text-xs">{cityConfig.workingHours}</span>
               </li>
               <li>
-                <a href={cityConfig.telegramUrl} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
+                <a href={cityConfig.telegramUrl} onClick={() => ymGoal("telegram_click", { placement: "footer" })} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">
                   Telegram
                 </a>
               </li>
+              <li><a href={cityConfig.whatsappUrl} onClick={() => ymGoal("whatsapp_click", { placement: "footer" })} target="_blank" rel="noreferrer" className="hover:text-white transition-colors">WhatsApp</a></li>
               <li>{cityConfig.addressLabel}</li>
             </ul>
           </div>

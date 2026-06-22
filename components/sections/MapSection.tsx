@@ -40,7 +40,7 @@ export function MapSection() {
             <div className="absolute inset-0 bg-blue-50 flex flex-col items-center justify-center text-center p-6">
               <MapPin className="w-12 h-12 text-blue-300 mb-4 animate-bounce" />
               <p className="text-blue-900/60 font-bold text-xl mb-2">Зона обслуживания: {cityConfig.cityName} и МО</p>
-              <p className="text-blue-900/40 text-sm max-w-sm">Здесь можно подключить API Яндекс.Карт для отображения интерактивной карты с радиусом выезда.</p>
+              <p className="text-blue-900/50 text-sm max-w-sm">Уточните адрес при обращении — подскажем ближайшее доступное время выезда.</p>
               {/* Note: In production, insert Yandex Maps iframe or API here */}
               <iframe 
                 src="https://yandex.ru/map-widget/v1/?um=constructor%3A3b8eecba8e93240e4cb490adfc1db3f0ed0e2d19f5e1ad3cb8ea2bc0898ee3e8&source=constructor" 

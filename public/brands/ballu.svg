@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 96" role="img" aria-labelledby="title">
+  <title id="title">Ballu</title>
+  <g fill="none" stroke="#45a948" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 20l22 28-22 28"/><path d="M48 20l22 28-22 28"/>
+  </g>
+  <text x="88" y="66" fill="#23356b" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Ballu</text>
+</svg>

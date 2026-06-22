@@ -3,6 +3,7 @@
 import { InlineForm } from "@/components/ui/InlineForm";
 import { cityConfig } from "@/config/cityConfig";
 import { MessageCircle } from "lucide-react";
+import { ymGoal } from "@/components/metrika/YandexMetrika";
 
 export function FinalCTA() {
   return (
@@ -18,16 +19,17 @@ export function FinalCTA() {
                 Оставьте заявку сейчас — <span className="text-blue-400">мастер приедет сегодня</span>
               </h2>
               <p className="text-lg text-slate-300 mb-8 max-w-xl">
-                Перезвоним за 5 минут, подскажем предварительную стоимость и согласуем удобное для вас время выезда.
+                Уточним задачу, подскажем предварительную стоимость и согласуем удобное время выезда.
               </p>
               
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6">
-                <a href={`tel:\${cityConfig.phone}`} className="text-3xl font-display font-bold text-white hover:text-blue-400 transition-colors">
+                <a href={cityConfig.phoneHref} onClick={() => ymGoal("phone_click", { placement: "final_cta" })} className="text-3xl font-display font-bold text-white hover:text-blue-400 transition-colors">
                   {cityConfig.phone}
                 </a>
                 <a 
                   href={cityConfig.telegramUrl} 
                   target="_blank" rel="noreferrer"
+                  onClick={() => ymGoal("telegram_click", { placement: "final_cta" })}
                   className="flex items-center gap-2 bg-blue-500 hover:bg-blue-600 text-white px-5 py-2.5 rounded-full font-medium transition-colors"
                 >
                   <MessageCircle className="w-5 h-5" />
@@ -37,7 +39,7 @@ export function FinalCTA() {
             </div>
             
             <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-2xl relative">
-              <h3 className="text-xl font-bold text-slate-900 mb-6">Заполните форму профиля</h3>
+              <h3 className="text-xl font-bold text-slate-900 mb-6">Узнать стоимость и время выезда</h3>
               <InlineForm serviceName="Финальная форма (Подвал)" ctaText="Вызвать мастера" goalName="final_form_submit" />
             </div>
           </div>

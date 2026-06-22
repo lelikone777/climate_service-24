@@ -2,10 +2,12 @@ import { Metadata } from "next";
 import { cityConfig } from "@/config/cityConfig";
 import { MapPin, Phone, MessageCircle, Clock } from "lucide-react";
 import { InlineForm } from "@/components/ui/InlineForm";
+import { TrackedLink } from "@/components/ui/TrackedLink";
 
 export const metadata: Metadata = {
   title: `Контакты сервиса ${cityConfig.brandName} в ${cityConfig.cityPrepositional}`,
   description: `Свяжитесь с нами для вызова мастера или консультации. Телефон, Telegram, WhatsApp и адрес в ${cityConfig.regionName}.`,
+  alternates: { canonical: "/kontakty" },
 };
 
 export default function ContactsPage() {
@@ -17,7 +19,7 @@ export default function ContactsPage() {
             Контакты
           </h1>
           <p className="text-lg text-slate-600 max-w-2xl mx-auto">
-            Оставьте заявку онлайн или свяжитесь с нами любым удобным способом. Отвечаем в течение 5 минут.
+            Оставьте заявку онлайн или свяжитесь с нами любым удобным способом. Ответим в рабочее время.
           </p>
         </div>
 
@@ -32,9 +34,9 @@ export default function ContactsPage() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-500 font-medium mb-1">Телефон для связи</p>
-                  <a href={`tel:${cityConfig.phone}`} className="text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors">
+                  <TrackedLink href={cityConfig.phoneHref} goal="phone_click" goalParams={{ placement: "contacts" }} className="text-2xl font-bold text-slate-900 hover:text-blue-600 transition-colors">
                     {cityConfig.phone}
-                  </a>
+                  </TrackedLink>
                 </div>
               </div>
 
@@ -45,8 +47,8 @@ export default function ContactsPage() {
                 <div>
                   <p className="text-sm text-slate-500 font-medium mb-1">Мессенджеры</p>
                   <div className="flex gap-4">
-                    <a href={cityConfig.telegramUrl} target="_blank" rel="noreferrer" className="text-blue-500 hover:text-blue-700 font-bold">Telegram</a>
-                    <a href={cityConfig.whatsappUrl} target="_blank" rel="noreferrer" className="text-green-500 hover:text-green-700 font-bold">WhatsApp</a>
+                    <TrackedLink href={cityConfig.telegramUrl} goal="telegram_click" goalParams={{ placement: "contacts" }} target="_blank" rel="noreferrer" className="text-blue-500 hover:text-blue-700 font-bold">Telegram</TrackedLink>
+                    <TrackedLink href={cityConfig.whatsappUrl} goal="whatsapp_click" goalParams={{ placement: "contacts" }} target="_blank" rel="noreferrer" className="text-green-500 hover:text-green-700 font-bold">WhatsApp</TrackedLink>
                   </div>
                 </div>
               </div>

@@ -26,6 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: pageData.title.replace("{city}", cityConfig.cityPrepositional),
     description: pageData.description.replace("{city}", cityConfig.cityPrepositional),
+    alternates: { canonical: `/${pageData.slug}` },
+    openGraph: {
+      title: pageData.title.replace("{city}", cityConfig.cityPrepositional),
+      description: pageData.description.replace("{city}", cityConfig.cityPrepositional),
+    },
   };
 }
 
@@ -49,7 +54,6 @@ export default async function ServicePage({ params }: Props) {
       <Hero 
         h1={pageData.h1}
         subtitle={pageData.heroSub}
-        image={pageData.heroImage}
         serviceContext={pageData.h1.replace("{city}", cityConfig.cityName)}
       />
       {pageData.isProblem && <UrgencySection />}

@@ -8,6 +8,7 @@ import { ymGoal } from "@/components/metrika/YandexMetrika";
 
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,6 +40,7 @@ export function Header() {
         <nav className="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600">
           <Link href="/ustanovka-kondicionerov" className="hover:text-blue-600 transition-colors">Услуги</Link>
           <Link href="/ceny" className="hover:text-blue-600 transition-colors">Цены</Link>
+          <Link href="/brands" className="hover:text-blue-600 transition-colors">Бренды</Link>
           <Link href="/#calculator" className="hover:text-blue-600 transition-colors">Калькулятор</Link>
           <Link href="/#reviews" className="hover:text-blue-600 transition-colors">Отзывы</Link>
           <Link href="/kontakty" className="hover:text-blue-600 transition-colors">Контакты</Link>
@@ -48,15 +50,15 @@ export function Header() {
         <div className="hidden sm:flex items-center gap-6">
           <div className="text-right">
              <a 
-              href={`tel:${cityConfig.phone}`} 
+              href={cityConfig.phoneHref}
               onClick={() => ymGoal("phone_click")}
               className="text-lg font-bold text-blue-950 hover:text-blue-600 transition-colors block"
              >
                {cityConfig.phone}
              </a>
              <div className="text-[11px] text-green-600 font-semibold flex items-center justify-end gap-1">
-               <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
-               Сейчас работаем
+               <span className="w-2 h-2 bg-green-500 rounded-full"></span>
+               Ежедневно 8:00–22:00
              </div>
           </div>
           
@@ -84,10 +86,25 @@ export function Header() {
         </div>
 
         {/* Mobile menu button */}
-        <button className="lg:hidden p-2 text-slate-600 ml-auto sm:ml-0">
+        <button
+          onClick={() => setMenuOpen((open) => !open)}
+          className="lg:hidden p-2 text-slate-600 ml-auto sm:ml-0"
+          aria-label={menuOpen ? "Закрыть меню" : "Открыть меню"}
+          aria-expanded={menuOpen}
+        >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" /></svg>
         </button>
       </div>
+      {menuOpen ? (
+        <nav className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-slate-200 shadow-xl p-4 grid gap-1" aria-label="Мобильная навигация">
+          <Link onClick={() => setMenuOpen(false)} href="/ustanovka-kondicionerov" className="p-3 rounded-xl hover:bg-slate-50 font-semibold">Услуги</Link>
+          <Link onClick={() => setMenuOpen(false)} href="/ceny" className="p-3 rounded-xl hover:bg-slate-50 font-semibold">Цены</Link>
+          <Link onClick={() => setMenuOpen(false)} href="/brands" className="p-3 rounded-xl hover:bg-slate-50 font-semibold">Бренды</Link>
+          <Link onClick={() => setMenuOpen(false)} href="/#calculator" className="p-3 rounded-xl hover:bg-slate-50 font-semibold">Калькулятор</Link>
+          <Link onClick={() => setMenuOpen(false)} href="/#reviews" className="p-3 rounded-xl hover:bg-slate-50 font-semibold">Отзывы</Link>
+          <Link onClick={() => setMenuOpen(false)} href="/kontakty" className="p-3 rounded-xl hover:bg-slate-50 font-semibold">Контакты</Link>
+        </nav>
+      ) : null}
     </header>
   );
 }
